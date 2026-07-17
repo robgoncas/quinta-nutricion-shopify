@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>QuintaNutrición | Suplementos y Nutrición Deportiva Chile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#dcd9d9",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#deb7ff",
+                        "background": "#fcf9f8",
+                        "inverse-on-surface": "#f3f0ef",
+                        "inverse-primary": "#deb7ff",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#4c4451",
+                        "on-primary-fixed": "#2d0050",
+                        "primary-fixed": "#f1dbff",
+                        "surface-container": "#f0eded",
+                        "tertiary-fixed-dim": "#e5b4ff",
+                        "surface-bright": "#fcf9f8",
+                        "on-secondary-container": "#007236",
+                        "on-primary-fixed-variant": "#632598",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#6b2fa0",
+                        "primary": "#520f87",
+                        "outline-variant": "#cec2d3",
+                        "on-primary-container": "#daafff",
+                        "secondary-container": "#75f999",
+                        "surface-variant": "#e5e2e1",
+                        "on-tertiary-fixed": "#30004b",
+                        "on-surface": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#6c189b",
+                        "inverse-surface": "#313030",
+                        "surface-tint": "#7c41b1",
+                        "on-background": "#1c1b1b",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#e2acff",
+                        "secondary-fixed-dim": "#5adf82",
+                        "tertiary-container": "#7524a4",
+                        "tertiary-fixed": "#f5d9ff",
+                        "surface": "#fcf9f8",
+                        "outline": "#7d7483",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e5e2e1",
+                        "secondary": "#006d33",
+                        "secondary-fixed": "#78fc9c",
+                        "on-secondary-fixed": "#00210b",
+                        "on-secondary-fixed-variant": "#005225",
+                        "surface-container-low": "#f6f3f2",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#eae7e7",
+                        "tertiary": "#5a0087"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "8px",
+                        "md": "24px",
+                        "margin-desktop": "64px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "xl": "80px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "label-md": ["Hanken Grotesk"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Hanken Grotesk"],
+                        "display": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-nav {
+            background: rgba(252, 249, 248, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hero-slide {
+            transition: opacity 0.5s ease-in-out;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .custom-shadow {
+            box-shadow: 0 10px 30px -10px rgba(107, 47, 160, 0.12);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Header Section -->
+<header class="glass-nav sticky top-0 z-50 border-b border-outline-variant/30">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-sm flex items-center justify-between">
+<!-- Logo -->
+<a class="flex items-center gap-base flex-shrink-0 group" href="#">
+<img alt="QuintaNutrición" class="h-10 md:h-12 w-auto object-contain transition-transform group-hover:scale-105" onerror="this.src='https://placehold.co/200x80/6b2fa0/ffffff?text=QuintaNutrición'" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUMRmI1d7k65IpS1aGFMS28C-gjhJgOkHSh7ie3-DaBvnaNvvwkC7ZYlriQjKXQiO3JXf2Su5Q_b1ZuuONKNb_OSUXWgkCvTDBQIDCR-qiFxFUeGGOifkuYRn_MUOhVPkBA6a49fimTDLWLaw3QaKooDZy-HSfTgpDsQz4_QlgdHEza8ByAn9X-ndrnHhZDFfzrv7mVXWV5-k8h9geYoUELVTAwhHXiaiBKEqVn_r7cRjcqSuOau3Vew"/>
+</a>
+<!-- Desktop Nav -->
+<nav class="hidden lg:flex items-center gap-lg">
+<a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary py-xs" href="#">Inicio</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Productos</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Categorías</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Blog</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contacto</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-md">
+<button aria-label="Search" class="text-on-surface-variant hover:text-primary transition-transform hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button aria-label="Cart" class="text-on-surface-variant hover:text-primary transition-transform hover:scale-110 active:scale-95 relative">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-secondary text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">2</span>
+</button>
+<button aria-label="Account" class="hidden md:block text-on-surface-variant hover:text-primary transition-transform hover:scale-110 active:scale-95">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button aria-label="Menu" class="lg:hidden text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Hero Slider -->
+<section class="relative h-[60vh] md:h-[80vh] w-full overflow-hidden bg-surface-container-low">
+<div class="relative h-full w-full" id="slider">
+<!-- Slide 1 -->
+<div class="hero-slide absolute inset-0 opacity-100 flex items-center">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent z-10"></div>
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A professional warehouse and logistics setting in Chile with boxes being loaded into a delivery truck. The lighting is warm and golden, reflecting efficiency and nationwide reach. High-end lifestyle photography style with soft depth of field and vibrant purple and green accents in the environment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDoKvFrZd0fjgI1jIaChcKNykr8jqQ6SVPQEKnldEefeNiQcvDqxqqWu3Q7Rau-gBMBkJ96fSRbF9I6lc9QOgHl3lyVwTHLmLKQ3VNmL0ssjoiAlZG7ELLuP4TiK2Umtluyt9c8RbJbvGh_jAC4HlV6AVTTjRglqalnAyBsu17p3U52T-rg7LC_Q3F2ksAHmvbRLQhiyN70WK3lzkLcEeHVacmfh6MtCfFGgVvZcHrsbOWpHGSQTefJ3A')"></div>
+<div class="relative z-20 max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop w-full">
+<div class="max-w-2xl space-y-md">
+<span class="inline-block px-md py-xs bg-primary-container text-on-primary-container rounded-full font-label-md text-label-md uppercase tracking-wider">Logística Nacional</span>
+<h1 class="font-display text-headline-lg-mobile md:text-display text-on-surface">Llegamos a todo Chile</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Despachos rápidos y seguros a todas las regiones. Tu suplementación no espera.</p>
+<button class="bg-primary hover:bg-primary-container text-white px-xl py-md rounded-xl font-headline-md text-headline-md transition-all hover:scale-105 active:scale-95 flex items-center gap-base">
+                            Comprar Ahora <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Slides 2 & 3 would follow same pattern with JS toggle -->
+</div>
+<!-- Dots Navigation -->
+<div class="absolute bottom-md left-1/2 -translate-x-1/2 flex gap-base z-30">
+<button class="w-3 h-3 rounded-full bg-primary"></button>
+<button class="w-3 h-3 rounded-full bg-primary/30 hover:bg-primary/50"></button>
+<button class="w-3 h-3 rounded-full bg-primary/30 hover:bg-primary/50"></button>
+</div>
+</section>
+<!-- Featured Categories -->
+<section class="py-xl max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop reveal">
+<div class="flex items-center justify-between mb-lg">
+<h2 class="font-display text-headline-lg text-primary">Nuestras Categorías</h2>
+<a class="text-secondary font-bold flex items-center gap-xs hover:gap-base transition-all" href="#">Ver todas <span class="material-symbols-outlined">chevron_right</span></a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter">
+<!-- Proteínas -->
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-2xl bg-surface-container-high flex flex-col items-center justify-center p-md transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:bg-white relative overflow-hidden">
+<span class="absolute top-2 right-2 bg-secondary text-white text-[10px] px-2 py-0.5 rounded-full font-bold">-15%</span>
+<img alt="Proteínas Icon" class="w-16 h-16 mb-base transition-transform group-hover:rotate-12" src="https://lh3.googleusercontent.com/aida/AP1WRLs8N_4JwlNQK4CczmcbRpH20FsXRvWpQA1NYgMnESB7R68u3jtX2XXw9Ljpb1g3M5kRmG5ZiNjOnVRROlEHfZ0uwCtrTG9eV_Wii04I92nHUJaxCP08EaP42t3K7jQPEO_dkTVvu9hDUE-AFizg5M3W0PZzUp1IEUq_vWS-UMMX0yq7DQcbQ5I7x7SeHsb2fGiqk4iETqk6qdpXRVeFrSvHKZO6dtsKj8UYUS8-ooAhBXTGJ1r5q8COQHg"/>
+<span class="font-headline-md text-body-md text-center text-on-surface">Proteínas</span>
+</div>
+</div>
+<!-- Vitaminas -->
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-2xl bg-surface-container-high flex flex-col items-center justify-center p-md transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:bg-white relative overflow-hidden">
+<img alt="Vitaminas Icon" class="w-16 h-16 mb-base transition-transform group-hover:rotate-12" src="https://lh3.googleusercontent.com/aida/AP1WRLtuVDyvLS412ewEHVy_VhVNkkv6rHV_NtKX4nsoleK-3G6_puK6MhC1gRwu3q-YB_Bn1TA0tmFL3ROyul5yAmf-_ajLHRcJSyhXFYWqGI5I3bblmjqYmheoRQpBXJmE79OzN72ivb9ts9maa05oxHagnJQ5IgkqnAyvFx0D05Vs6O8ATpk9-e0xADl_eB7_ZC3cnWgR2cVCfKYNzzBjX3E9Kf8HYCKIpxJe08hJJDtfF33rNFJY1aaCGJd1"/>
+<span class="font-headline-md text-body-md text-center text-on-surface">Vitaminas</span>
+</div>
+</div>
+<!-- Energía -->
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-2xl bg-surface-container-high flex flex-col items-center justify-center p-md transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:bg-white relative overflow-hidden">
+<span class="absolute top-2 right-2 bg-secondary text-white text-[10px] px-2 py-0.5 rounded-full font-bold">-10%</span>
+<img alt="Energía Icon" class="w-16 h-16 mb-base transition-transform group-hover:rotate-12" src="https://lh3.googleusercontent.com/aida/AP1WRLu2tokklS8GEh2OvNCYM6DWI-1Mw9ngAd87GL9rpQCQ3sBEyydI6Ok9sKsd76TTuGUe2YTFqPywydgxsa8jWsS61eCxSCjUaMv4RbsGo6CWUrOSzgQdIwZGnpgBTkMocgc9ypaiLXLhzxUr-lwz4uLQR_qXHFuE8JIaVeJwUGPGhN98hF_hBg_dXy9lObv_SAZ0gBtH09a8bYhinouxt7ZLkE2bCIzPsFQu1-fnLt-18DFeVfGcuhd_DPXw"/>
+<span class="font-headline-md text-body-md text-center text-on-surface">Energía</span>
+</div>
+</div>
+<!-- Quemadores -->
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-2xl bg-surface-container-high flex flex-col items-center justify-center p-md transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:bg-white">
+<div class="w-16 h-16 mb-base flex items-center justify-center bg-primary/10 rounded-full">
+<span class="material-symbols-outlined text-primary text-4xl">local_fire_department</span>
+</div>
+<span class="font-headline-md text-body-md text-center text-on-surface">Quemadores</span>
+</div>
+</div>
+<!-- Colágeno -->
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-2xl bg-surface-container-high flex flex-col items-center justify-center p-md transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:bg-white">
+<div class="w-16 h-16 mb-base flex items-center justify-center bg-primary/10 rounded-full">
+<span class="material-symbols-outlined text-primary text-4xl">auto_awesome</span>
+</div>
+<span class="font-headline-md text-body-md text-center text-on-surface">Colágeno</span>
+</div>
+</div>
+<!-- Salud Digestiva -->
+<div class="group cursor-pointer">
+<div class="aspect-square rounded-2xl bg-surface-container-high flex flex-col items-center justify-center p-md transition-all duration-300 group-hover:scale-105 group-hover:shadow-xl group-hover:bg-white">
+<div class="w-16 h-16 mb-base flex items-center justify-center bg-primary/10 rounded-full">
+<span class="material-symbols-outlined text-primary text-4xl">ecg_heart</span>
+</div>
+<span class="font-headline-md text-body-md text-center text-on-surface">Salud Digestiva</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Products -->
+<section class="py-xl bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center justify-between mb-lg">
+<h2 class="font-display text-headline-lg text-primary">Productos Destacados</h2>
+<div class="flex gap-base">
+<button aria-label="Prev" class="p-base rounded-full border border-outline hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button aria-label="Next" class="p-base rounded-full border border-outline hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter reveal">
+<!-- Product Card 1 -->
+<article class="bg-white rounded-2xl p-md custom-shadow flex flex-col group h-full hover:-translate-y-2 transition-transform duration-300">
+<div class="relative aspect-square mb-md bg-surface-container-low rounded-xl overflow-hidden">
+<img class="w-full h-full object-contain p-lg transition-transform duration-500 group-hover:scale-110" data-alt="A premium whey protein isolate black container with elegant purple and green label design. The bottle is placed on a minimalist reflective surface with soft studio lighting and a subtle gradient background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBw9zTvOd7Fhher1ZGAlnE-ZQQCRnIC9vKQjdqKIV2g1QlmOz57TsOz1G3SCa316_5s3KAit-kJDb37yPIw_jx6zdi70aU2H3Ma_-Ko3KY91aToLkytivpY1U03Yl-FfPbLC_nF5PBH_ZMpVGhDB0sW7fJSHu8alr936YtkYrPdBJSxCqPZZdzMrP2A0Zfi791Va_xD0gJoXPd9HxMv4g_Sn9juhJKUcMheCiyv8pUBQ8w96oqBSZAuA"/>
+<span class="absolute top-base left-base bg-primary text-white text-[10px] px-base py-xs rounded-lg font-bold uppercase">Best Seller</span>
+<button class="absolute top-base right-base w-8 h-8 rounded-full bg-white/80 backdrop-blur shadow-sm flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-xs mb-xs text-yellow-500">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+<span class="text-on-surface-variant text-[12px] font-semibold">(48)</span>
+</div>
+<h3 class="font-headline-md text-body-lg text-on-surface mb-xs group-hover:text-primary transition-colors">Whey Isolate Elite 2kg</h3>
+<p class="text-secondary font-bold text-headline-md">$49.990</p>
+</div>
+<button class="mt-md w-full bg-surface-container-highest hover:bg-primary hover:text-white py-sm rounded-xl font-label-md flex items-center justify-center gap-base transition-all active:scale-95 group/btn">
+<span class="material-symbols-outlined text-[20px] transition-transform group-hover/btn:scale-110">shopping_cart</span>
+                        Agregar al Carro
+                    </button>
+</article>
+<!-- Product Card 2 -->
+<article class="bg-white rounded-2xl p-md custom-shadow flex flex-col group h-full hover:-translate-y-2 transition-transform duration-300">
+<div class="relative aspect-square mb-md bg-surface-container-low rounded-xl overflow-hidden">
+<img class="w-full h-full object-contain p-lg transition-transform duration-500 group-hover:scale-110" data-alt="A sleek bottle of multivitamin capsules designed for high-performance athletes. The packaging features bold typography, metallic accents, and professional health branding. Cinematic lighting highlights the texture of the bottle against a clean, light mode background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-bMf47CUS_Qb9epFIyKXZ94PzFRXti1GVMwcpalb-_wxsRgUtm1EWIn6u7K_xnS62PWF4xHbj_Io8c-Iy4EwfbSLS9z4t0HH0830Tgcked2_-eflqruHx8VcgQF_VN9PSJrIAN9vTcnxnTwrx8IfjlHPFTFKySWHCpVL_vJNVZA3058_XSyf0xGOu2uQeLPIO5OBQA2US7mUjPRoaMFyigs17oYylJQQgAGX3Yyb4UiJ-35SEVikdiQ"/>
+<span class="absolute top-base left-base bg-secondary text-white text-[10px] px-base py-xs rounded-lg font-bold uppercase">Oferta</span>
+<button class="absolute top-base right-base w-8 h-8 rounded-full bg-white/80 backdrop-blur shadow-sm flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-xs mb-xs text-yellow-500">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-on-surface-variant text-[12px] font-semibold">(124)</span>
+</div>
+<h3 class="font-headline-md text-body-lg text-on-surface mb-xs group-hover:text-primary transition-colors">Multivitamínico Sport 90 Cáps</h3>
+<p class="text-secondary font-bold text-headline-md">$18.990 <span class="text-on-surface-variant line-through text-body-md font-normal ml-xs">$22.990</span></p>
+</div>
+<button class="mt-md w-full bg-surface-container-highest hover:bg-primary hover:text-white py-sm rounded-xl font-label-md flex items-center justify-center gap-base transition-all active:scale-95 group/btn">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+                        Agregar al Carro
+                    </button>
+</article>
+<!-- Product Card 3 (Simplified repetition for space) -->
+<article class="bg-white rounded-2xl p-md custom-shadow flex flex-col group h-full hover:-translate-y-2 transition-transform duration-300">
+<div class="relative aspect-square mb-md bg-surface-container-low rounded-xl overflow-hidden">
+<img class="w-full h-full object-contain p-lg transition-transform duration-500 group-hover:scale-110" data-alt="A tub of pre-workout powder with a vibrant electric-blue and lime-green label theme. The background contains abstract light streaks suggesting high energy and intensity. High-resolution commercial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrIBqMykhJrmgWnM01Xl0fWqwCBT8wXweZVqkavk-e24Z8sJzxp4QZZkedLK_O_lpn4sqNDqzyGLXSz6YQ2K2PJS5k2EHCXuMwZQwrhIeXqJf2v6UkK34-4d5ZBuP80ZjSFJRSS4KAw9Ld8j08QRI9DZe6Psg0gKDKU7hffzqc_lySb9RPcKsvnWgGlth2oXNjLPC-lIi3DoSgnpRcbLRyTstIcV4tCHMG_mrcyb1E9nM3lab9ovEmUw"/>
+<button class="absolute top-base right-base w-8 h-8 rounded-full bg-white/80 backdrop-blur shadow-sm flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-xs mb-xs text-yellow-500">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]">star</span>
+<span class="text-on-surface-variant text-[12px] font-semibold">(22)</span>
+</div>
+<h3 class="font-headline-md text-body-lg text-on-surface mb-xs group-hover:text-primary transition-colors">Pre-Workout Inferno 300g</h3>
+<p class="text-secondary font-bold text-headline-md">$34.990</p>
+</div>
+<button class="mt-md w-full bg-surface-container-highest hover:bg-primary hover:text-white py-sm rounded-xl font-label-md flex items-center justify-center gap-base transition-all active:scale-95 group/btn">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+                        Agregar al Carro
+                    </button>
+</article>
+<!-- Product Card 4 -->
+<article class="bg-white rounded-2xl p-md custom-shadow flex flex-col group h-full hover:-translate-y-2 transition-transform duration-300">
+<div class="relative aspect-square mb-md bg-surface-container-low rounded-xl overflow-hidden">
+<img class="w-full h-full object-contain p-lg transition-transform duration-500 group-hover:scale-110" data-alt="A professional container of branched-chain amino acids (BCAA) with a clean, medical-grade aesthetic. Soft-focus background of a modern gym. Light-mode color scheme with a emphasis on product purity and science." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLtJBSrJpGJAief17dRqq6-jlhakoMDUAhVyYYKcPq49_KVL44wFu_ksaMsHa9ApkJlMkLZBWZsq_0HUqpuGqbMlJpVCCzbRBmp_3clwXheuJLwRQoI3DrUxYU2lPs1SSPzttAdScc_X68w82oO_ATBUI5YcrIs-BxuZfqPJJVq753VONsO5r8zdD3MflbsbkmA4leET8q5519FzSUH5fUAPX-iuXZaV4GIMe0WxWY0cW_Jsw-_OfsUQ"/>
+<button class="absolute top-base right-base w-8 h-8 rounded-full bg-white/80 backdrop-blur shadow-sm flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-xs mb-xs text-yellow-500">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-on-surface-variant text-[12px] font-semibold">(15)</span>
+</div>
+<h3 class="font-headline-md text-body-lg text-on-surface mb-xs group-hover:text-primary transition-colors">BCAA Recovery 400g</h3>
+<p class="text-secondary font-bold text-headline-md">$27.990</p>
+</div>
+<button class="mt-md w-full bg-surface-container-highest hover:bg-primary hover:text-white py-sm rounded-xl font-label-md flex items-center justify-center gap-base transition-all active:scale-95 group/btn">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+                        Agregar al Carro
+                    </button>
+</article>
+</div>
+</div>
+</section>
+<!-- Benefits Section -->
+<section class="py-xl max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+<div class="flex flex-col items-center text-center p-md reveal">
+<div class="w-16 h-16 bg-secondary/10 text-secondary rounded-full flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-4xl">local_shipping</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Envíos a todo Chile</h4>
+<p class="text-on-surface-variant">Llegamos a cada rincón del país con rapidez y seguridad.</p>
+</div>
+<div class="flex flex-col items-center text-center p-md reveal">
+<div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-4xl">lock</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Pago Seguro</h4>
+<p class="text-on-surface-variant">Tus transacciones están protegidas con los más altos estándares.</p>
+</div>
+<div class="flex flex-col items-center text-center p-md reveal">
+<div class="w-16 h-16 bg-secondary/10 text-secondary rounded-full flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-4xl">verified</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Productos Originales</h4>
+<p class="text-on-surface-variant">Garantía de autenticidad en todas las marcas que distribuimos.</p>
+</div>
+<div class="flex flex-col items-center text-center p-md reveal">
+<div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mb-md">
+<span class="material-symbols-outlined text-4xl">health_and_safety</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-xs">Asesoría Nutricional</h4>
+<p class="text-on-surface-variant">Expertos disponibles para ayudarte a elegir tu mejor suplemento.</p>
+</div>
+</div>
+</section>
+<!-- Testimonials Slider -->
+<section class="py-xl bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<h2 class="font-display text-headline-lg text-primary mb-xl">Lo que dicen nuestros atletas</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter reveal">
+<!-- Testimonial 1 -->
+<div class="bg-white p-lg rounded-2xl shadow-sm text-left flex flex-col h-full hover:shadow-md transition-shadow">
+<div class="flex items-center gap-base mb-md">
+<div class="w-14 h-14 rounded-full bg-cover bg-center border-2 border-primary-container" data-alt="Close up portrait of a young athletic woman smiling, wearing sport gear. High-quality lifestyle headshot with natural soft outdoor lighting, clean skin, and vibrant athletic mood." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQqw3V_ZX-VuFcdOGF5mq-dkpEk6AxrtVTP5pfi_8YJUayvyKvvdyus9WYs3q0Fc6GZbt7hIyPfKOa2-YSKghNWxksEAQsx7Jti8Mq-yqX5hcmrbtHUWCazLTyB8B8VJJDNzJNkZL99305iLt3HhIcbSb0npVBKOpTaD-vknxFj4L8XWAm3sCKxj8Ml1gNSnsuGULXicj-Q7ttgWEJyM566ItO5tBXadbOBzQrFdrBmPzLQsF7KGIXhA')"></div>
+<div>
+<p class="font-bold text-on-surface">Carolina Rivas</p>
+<p class="text-[12px] text-on-surface-variant">Crossfit Enthusiast</p>
+</div>
+</div>
+<div class="flex text-yellow-500 mb-base">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-body-md text-on-surface-variant flex-grow italic">"La asesoría fue clave para mejorar mi recuperación. Productos de primera y despacho en 24 horas a Viña. ¡Increíble!"</p>
+</div>
+<!-- More testimonials follow same structure -->
+<div class="bg-white p-lg rounded-2xl shadow-sm text-left flex flex-col h-full hover:shadow-md transition-shadow">
+<div class="flex items-center gap-base mb-md">
+<div class="w-14 h-14 rounded-full bg-cover bg-center border-2 border-primary-container" data-alt="Professional studio portrait of a fit man in his 30s, athletic wear, confident expression. Soft shadows, high-key lighting, modern corporate sports photography aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuABATV9xTNz2oGPsoFC4dY45yNyJ9VyAn1BoMZe6UjWD30wYwPtUKczhSrApFKWLvXEcjY2f83sFkkXQPTqTB03iu-uRSClUsx2tRaWV3efr4BBQIhutmKfqqo2OOfZkHgbCR-QdlyWwpIYqr4C0-UimXwe3ZckQXP1dq_c__5SBVIcJOJnxbuy7ZveMkvBZVD5vWprkBwnec01w3BhoXO8kdyMcoLGZ-MTP-i6-hNJPll5QJJu16oOFQ')"></div>
+<div>
+<p class="font-bold text-on-surface">Marco Soto</p>
+<p class="text-[12px] text-on-surface-variant">Personal Trainer</p>
+</div>
+</div>
+<div class="flex text-yellow-500 mb-base">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-body-md text-on-surface-variant flex-grow italic">"Recomiendo QuintaNutrición a todos mis clientes. La variedad de proteínas y la rapidez del servicio son imbatibles."</p>
+</div>
+<div class="bg-white p-lg rounded-2xl shadow-sm text-left flex flex-col h-full hover:shadow-md transition-shadow">
+<div class="flex items-center gap-base mb-md">
+<div class="w-14 h-14 rounded-full bg-cover bg-center border-2 border-primary-container" data-alt="Natural portrait of a smiling woman athlete in a modern gym environment. Soft blurred background, energetic lighting, premium sports brand look." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCul0Mko564ZpCOoKxDf5QKpThb3VGGQO6KDtjT2TQ4BmRl-Cl3ZsgF_O3OnreBNJHJTXZwhpqsjM8lulbKuqhc902RPb__NYcpU_s7UHrs-zILkAIsALlg7mX6i7K338nnQvgTFoH32OJrhiYdQjEAUlWqGqzNZyNg5h0qYZdEpiizDglTI1VuSlj-zDZliFS5l-oZDH9Jkkx1ztdRBeGkNJ3MlSr5qClQaFH9M0El5icav7OdMMFXOw')"></div>
+<div>
+<p class="font-bold text-on-surface">Valentina Paz</p>
+<p class="text-[12px] text-on-surface-variant">Runner</p>
+</div>
+</div>
+<div class="flex text-yellow-500 mb-base">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-body-md text-on-surface-variant flex-grow italic">"Buscaba vitaminas específicas y aquí las encontré. Muy buen precio y la página es muy fácil de usar."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Instagram Grid -->
+<section class="py-xl max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<h2 class="font-display text-headline-lg text-primary mb-md">Síguenos en @QuintaNutricion</h2>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-sm mb-lg">
+<!-- 6 Items -->
+<div class="aspect-square relative group overflow-hidden rounded-xl cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A dynamic, high-contrast action shot of an athlete drinking from a branded shaker bottle after a workout. Sunlight streaming through gym windows creating a dramatic, high-energy atmosphere with vibrant purple highlights." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDTGmI7H_pPAt8SAcO9yHsr52ckLQXDZZHCRUcG33ZCwK6Waub3A6GbCrKjoaqu8jN094gT76k-7tpltHR7RjTrZL2GBOSRQBAHwMSb_NWok6B4DR_5tt96TC4OUv0XZVu7Ab6iTwXLNWb3QUsBInZFL4L1WM8ghl1GU-M4WCHAIX8Gs9jZ6c83aIzPSwP6q5ZuTZQrWR7Zg8w7i0EkXWJb3vKLq-OB6LPmnhieLU9WSiCfj66K8Yc2g')"></div>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-4xl">photo_camera</span>
+</div>
+</div>
+<div class="aspect-square relative group overflow-hidden rounded-xl cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A flat-lay photograph of various fitness accessories including a high-end protein tub, a jump rope, and a modern digital watch on a clean white wood background. The composition is balanced and features professional product styling." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAxBFhYYIdL-N7LzyO_AMBlX5Zj8EB0QtRWTTOlwdzuMJQ_CK3xfg1cAPtRL4N7duylRyn3_Xl2gktUBtqOVHaMJP1eC4OUXkD55u3LLqU3Zc29fna9SUXLfc-TNex-BDqC1_utXa_w5dAGDZAmr3CnM5alahAcy3XvuG3CUAL-oPbBwJR8frwXYNGNIvszvqcOCh7PeOaBqpHDoJDuLQa6syPB7hs1sDZgQbrfQfrBB39OByWGcJzlvg')"></div>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-4xl">photo_camera</span>
+</div>
+</div>
+<div class="aspect-square relative group overflow-hidden rounded-xl cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Close-up of a colorful, nutritious acai bowl topped with fruit, nuts, and a scoop of protein powder. The lighting is bright and summery, emphasizing health and performance nutrition. High-end food photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCywBiTBdQCx3HfviqP1kep9jluzKR2Dp_j3aQOMcaTLy6njr2dISLgFhZBsX8T47GXSFupTlzO9ZDpPATmds-YTepYnBmJb2Aw6ceLmcOZQmho09954PD8Zkgqg0xlW9XgK7FKMyy9KKNHj3brW23sPyXh5dHo4XSTKrNIin3t6jGeLRZsZUQXOD4TD-d63gaDEKxu_VjehJhNE3GgzAJw2rvQ0wy3aKLTNteMtTWMiaRoZLsXK9UUZQ')"></div>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-4xl">photo_camera</span>
+</div>
+</div>
+<div class="aspect-square relative group overflow-hidden rounded-xl cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Athletes performing high-intensity interval training in a modern warehouse gym. Dark moody lighting with energetic purple neon accents and sharp motion blur reflecting speed and power." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBB4oNw14NLpV6iThGR-5YN5K7GC_BC8j6uusdjVQFJWveYDQNJt94R_tCRIceb57u4Vh_coWOjA9SHtICMnwwBUJR4f1iqSVXoIxoOQVTHJ5InRQQxxrCYNghkGdzfZ9ZgyWW-ApP08bbInZqhplpizZzzxigb7KpdA4fD27a7DPCRNrpeIfg3DKUXY-Ni_DDs-bB5bYG9u1YE62wlKKle3IWS53ahP8bvid-XQD-AbvlvPbv5zEcS5Q')"></div>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-4xl">photo_camera</span>
+</div>
+</div>
+<div class="aspect-square relative group overflow-hidden rounded-xl cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Minimalist layout of vitamins and energy bars on a clean textured surface. The aesthetic is pharmaceutical-grade clean with a modern lifestyle twist, focusing on high-quality ingredients and science." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBeN4n_PPazeylJdTlzrE17WYTpSAwO1ftnncHQpOpoZug8iqFSVzB3noi_s0dt8WwcBm9LmOP9UnAFk5d6Bmu7oz8EJHJRK-P2xHru6E2MT0zQNRWuma-aiEjzUGVDhp2P2V1BGaCfAY425K-qHcYvW3Bp2QM4R83fwJeAzF4o4I55EFn8PZDt7EHVVJj7l9D_6Y3hYo0Xmoj_ba5-A-jwwb8XIGf6xZ533Z4_MVZozBjdVIYhvDRqrg')"></div>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-4xl">photo_camera</span>
+</div>
+</div>
+<div class="aspect-square relative group overflow-hidden rounded-xl cursor-pointer">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="A wide cinematic shot of a sunset trail run in the Chilean mountains. The lighting is golden and epic, showcasing the outdoors and fitness lifestyle that the brand represents." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDrBwMPS17hSbPdM-G2N8fGm7iECtx-R2ly_PZf4WRx3yXh7aDUm63ak4eMC_Kmo4HfKr1QzX_aTJG-oSxroRe0gIQwv-l6n8tUyNUuQSe6pe20dlA1B7cn7PeLAyqN-mdRp_5fTab5qgNgfT4_hsTCAuTODJdJ7qB0jwTBNsLGmgZVEiNNqExDJFLtRhHr2GZDfnYOVK8f2ygV_3CQJneit32hbInx4-9AeOvt9jlgxfdXQGztCFUGRA')"></div>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<span class="material-symbols-outlined text-white text-4xl">photo_camera</span>
+</div>
+</div>
+</div>
+<button class="border-2 border-primary text-primary hover:bg-primary hover:text-white px-lg py-sm rounded-xl font-headline-md transition-all active:scale-95">Ver más en Instagram</button>
+</section>
+<!-- Newsletter -->
+<section class="py-xl">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="bg-gradient-to-r from-primary to-secondary rounded-[32px] p-lg md:p-xl flex flex-col md:flex-row items-center justify-between gap-lg relative overflow-hidden">
+<!-- Abstract BG pattern -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2"></div>
+<div class="text-white relative z-10 max-w-xl text-center md:text-left">
+<h2 class="font-display text-headline-lg mb-xs">Únete a nuestra comunidad</h2>
+<p class="font-body-lg text-white/80">Recibe ofertas exclusivas, consejos de nutrición y las últimas novedades directo en tu correo.</p>
+</div>
+<form class="flex flex-col sm:flex-row gap-base w-full md:w-auto relative z-10">
+<input class="w-full sm:w-80 px-md py-sm rounded-xl border-none focus:ring-2 focus:ring-white/50 text-on-surface" placeholder="Tu correo electrónico" type="email"/>
+<button class="bg-secondary-fixed text-on-secondary-fixed hover:bg-white hover:text-secondary px-lg py-sm rounded-xl font-bold transition-all active:scale-95 shadow-lg" type="submit">Suscribirme</button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer Section -->
+<footer class="bg-surface-container-low pt-xl pb-md">
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-xl mb-xl">
+<div class="space-y-md">
+<a class="flex items-center gap-base" href="#">
+<img alt="QuintaNutrición" class="h-10 w-auto object-contain" onerror="this.src='https://placehold.co/200x80/6b2fa0/ffffff?text=QuintaNutrición'" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWeXiL_pEBr1KZuhmM4YdNuZ7DeZtmQ_xIM6dNFsn6Hm_XoVWLQNaPM-wytMzUVzmv9Klz2x1JBhfpYcIPTDW-NEN-nr5xp8sqZz4TfTXX-aoT71ZZXchbw_7xT4lU5p46j4HXy0zcY0Ofqa8AjQMSPm77w87Ye2mcy6cHRBj3fvs2bX4Dl4lGddzrQxor1lfgNQ6MRAs1hHRiXb07cR9ApJ4GxlMkmM09Y9iyfh2a0TTh55ACHxfMvw"/>
+</a>
+<p class="text-on-surface-variant text-body-md">Líderes en nutrición deportiva en Chile. Comprometidos con tu rendimiento y bienestar a través de suplementación de calidad mundial.</p>
+<div class="flex gap-base">
+<a aria-label="Facebook" class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-primary hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">face_nod</span>
+</a>
+<a aria-label="Instagram" class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-primary hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+</a>
+<a aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center hover:bg-primary hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">chat</span>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-bold text-on-surface mb-md">Enlaces Rápidos</h5>
+<ul class="space-y-base">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Productos</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Marcas</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Ofertas</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Blog de Nutrición</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-on-surface mb-md">Servicio al Cliente</h5>
+<ul class="space-y-base">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Políticas de Envío</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Términos y Condiciones</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Seguimiento de Pedido</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Contacto</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-on-surface mb-md">Contacto</h5>
+<ul class="space-y-md">
+<li class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">location_on</span>
+                        Av. Libertad 123, Viña del Mar, Chile
+                    </li>
+<li class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">call</span>
+                        +56 9 1234 5678
+                    </li>
+<li class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-primary">mail</span>
+                        contacto@quintanutricion.cl
+                    </li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop border-t border-outline-variant/30 pt-md flex flex-col md:flex-row items-center justify-between gap-md">
+<p class="text-on-surface-variant text-[14px]">© 2024 QuintaNutrición. Todos los derechos reservados.</p>
+<div class="flex gap-base grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all">
+<img alt="PayPal" class="h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLNdR13RHOZ245mvy_JKhsXY7uc8bC1FEw3mDUIkHZeE4zkKx3l2J5JTObC1dez1Z9aflCmrUSybntSRCoSymvelTzEIP5xhL5vu3xFboymyOPQycjJswutZT6xaOpWM9icwFbXYKiRFLjtHj3ZaLzCWN5Hw3pP_1G8SVZ-cKJrBqSEc-G1TbhIc0Z-v1WZiVHG5PJbeGsfISYL1uAqMA2eFkGprAQ7F6jcGmCmawmy89hMrzALUEwOA"/>
+<img alt="Visa" class="h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXKd4sCLkdI6_yxZ7Y0iexH4szHbY4u425gYK-VdCUDClfuxmFqXgcnZQzNmddYa98aewwNruGZRRBGoUvNX5npwyZ8es7AEMKoHfHvGA60rQ4AGGm9cQgHkehiFqRfgA0HHf-X4I9bGqhWTlOzctyPZCKE2moXYHhgzdS1G_VkHAfLzc4G23U5qvakmr7DUfcDuBUjz1PbHkP3poHzfHElVn1ziweZFU8qQGF6FpxRYunBM_b4cmwWw"/>
+<img alt="Mastercard" class="h-6" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASK4RHnUHnS3Zw8Fjw2jMIYl-CBnPA4Lzm25SoDo4VEqrr4hnoxDoImQPSKF5_0oFpI757IXy-CZcnTdO7_TX0N1w1LbhJPgRjQg-FMozXdSJn7BurRbdhBnxF9fmqwIZU0dtK83SepqGOuDzNFD6R2BFNPCSP1VcTq8vCV4OJBArSRHib0eA5TkRamI6QSBMO5p02ll29GJ6N1cXAkt848Uv6a1H1SLp2LJRrwEzQdXiBg08yJCs0bA"/>
+</div>
+</div>
+</footer>
+<script>
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Micro-interactions and Slider Logic placeholder
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        
+        function rotateSlides() {
+            // Simplified toggle for demonstration
+            // Logic to cycle through slide elements would go here
+        }
+        
+        setInterval(rotateSlides, 5000);
+    </script>
+</body></html>
